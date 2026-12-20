@@ -1,4 +1,4 @@
-namespace core;
+namespace sql_mssql_core;
 
 import std;
 

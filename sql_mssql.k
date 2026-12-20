@@ -1,7 +1,7 @@
 namespace sql_mssql;
 
 import std;
-import .internal.core;
+import .internal.sql_mssql_core;
 
 struct BatchSession {
     balance:           i64 = 0,
@@ -32,10 +32,10 @@ fn query_batch(sess: BatchSession&, deltas: const i64[:], count: i64) -> BatchRe
     }
     var staged = sess.balance;
     for i in 0..count {
-        if !core::validate_step(staged, deltas[i], sess.max_balance) {
+        if !sql_mssql_core::validate_step(staged, deltas[i], sess.max_balance) {
             return BatchResult { ok: false, rc: 2, rows_affected: 0, final_balance: sess.balance };
         }
-        staged = core::apply_delta(staged, deltas[i]);
+        staged = sql_mssql_core::apply_delta(staged, deltas[i]);
     }
     sess.balance = staged;
     sess.batches_committed += 1;
