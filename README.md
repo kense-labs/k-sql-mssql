@@ -1,9 +1,35 @@
 # k-sql-mssql
 
-**规划中 · Planned** · K0611 · P2 · [MIT](LICENSE)
+K0611 · 微软数据库适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的微软数据库适配库，属于「数据与存储 / 关系数据库」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+MSSQL T-SQL 批处理事务引擎，按批执行增减余额操作，支持原子回滚，任何语句失败不留部分可见状态。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/sql.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 架构与安装
 
-This is a proposed K library. No runtime or release is available yet.
+根门面 [`sql_mssql.k`](sql_mssql.k) 暴露公开类型与 API，核心实现隔离在 [`internal/`](internal/) 目录。
+
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import sql_mssql;`：
+
+```sh
+k add kense-labs/k-sql-mssql --version "^0.1.0"
+k lock
+k audit
+```
+
+## 本地验证与版本演进
+
+[实现](sql_mssql.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：初始余额 0..3、语句数 0..4、操作序列组合共 80 组批处理场景。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
