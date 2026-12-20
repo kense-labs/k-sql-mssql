@@ -1,6 +1,6 @@
 # k-sql-mssql
 
-K0611 · 微软数据库适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0611 · 微软数据库适配 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 MSSQL T-SQL 批处理事务引擎，按批执行增减余额操作，支持原子回滚，任何语句失败不留部分可见状态。
 
@@ -11,7 +11,7 @@ MSSQL T-SQL 批处理事务引擎，按批执行增减余额操作，支持原�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import sql_mssql;`：
 
 ```sh
-k add kense-labs/k-sql-mssql --version "^0.1.0"
+k add kense-labs/k-sql-mssql --version "^0.1.1"
 k lock
 k audit
 ```
