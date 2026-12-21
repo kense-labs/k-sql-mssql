@@ -16,14 +16,14 @@ struct BatchResult {
     final_balance: i64  = 0,
 }
 
-fn mssql_diagnostic(rc: i64) -> const u8[:] {
+inline fn mssql_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid batch statement count"; }
     if rc == 2 { return "constraint violation rolled back"; }
     return "session limit exceeded";
 }
 
-fn query_batch(sess: BatchSession&, deltas: const i64[:], count: i64) -> BatchResult {
+inline fn query_batch(sess: BatchSession&, deltas: const i64[:], count: i64) -> BatchResult {
     if count <= 0 || count > 8 {
         return BatchResult { ok: false, rc: 1, rows_affected: 0, final_balance: sess.balance };
     }
